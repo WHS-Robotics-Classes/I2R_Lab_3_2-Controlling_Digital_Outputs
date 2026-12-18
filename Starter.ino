@@ -1,43 +1,52 @@
-/* For this assignment you will do the following:
-The green light blinks on for 200 ms and off 200 ms two times.
-There is a one second pause.
-The blue light does the same thing as the green just did.
-There is a three second pause.
-Both lights alternate blinking off and on for 650 ms each. (They continue this forever)
-
-This video illustrated what we are going for: https://www.youtube.com/watch?v=1TTnCqdSPqc
+/* Lab 3.2 - LED blinking assignment
+Green blinks twice (200ms on/off), wait 1 sec.
+Blue blinks twice (200ms on/off), wait 3 secs.
+Then they just take turns blinking forever at 650ms.
 */
 
 void setup()
 {
-    // set up output pins
-    pinMode( , OUTPUT);
-    pinMode(8, );
-    
-    // blink green LED on and off twice
-        digitalWrite(, HIGH);
-        delay();
-        digitalWrite(, LOW);
-        delay();
-    
-    // wait one second
-    delay ();
-    
-    // blink blue LED on and off twice
-        digitalWrite(, HIGH);
-        delay();
-        digitalWrite(, LOW);
-        delay(); 
-    
-    // wait three seconds
-    delay ();
+  // set pins 7 and 8 as outputs
+  pinMode(7, OUTPUT);
+  pinMode(8, OUTPUT);
+
+  // blink green LED (pin 8) twice
+  digitalWrite(8, HIGH);
+  delay(200);
+  digitalWrite(8, LOW);
+  delay(200);
+  
+  digitalWrite(8, HIGH);
+  delay(200);
+  digitalWrite(8, LOW);
+  delay(200);
+
+  // pause for 1 second
+  delay(1000);
+
+  // blink blue LED (pin 7) twice
+  digitalWrite(7, HIGH);
+  delay(200);
+  digitalWrite(7, LOW);
+  delay(200);
+
+  digitalWrite(7, HIGH);
+  delay(200);
+  digitalWrite(7, LOW);
+  delay(200);
+
+  // pause for 3 seconds before the loop starts
+  delay(3000);
 }
 
 void loop()
 {
-    // blink both LEDs on and off alternatively
+  // make green and blue take turns blinking forever
+  digitalWrite(8, HIGH);
+  digitalWrite(7, LOW);
+  delay(650);
 
-    delay(650);
-
-    delay(650);
+  digitalWrite(8, LOW);
+  digitalWrite(7, HIGH);
+  delay(650);
 }
